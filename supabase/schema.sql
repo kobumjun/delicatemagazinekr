@@ -69,3 +69,7 @@ create table if not exists user_entitlements (
 );
 
 insert into site_settings(id) values (1) on conflict (id) do nothing;
+
+insert into storage.buckets (id, name, public)
+values ('product-images', 'product-images', true)
+on conflict (id) do nothing;

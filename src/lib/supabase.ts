@@ -14,3 +14,12 @@ export const createServiceSupabase = () => {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 };
+
+export const createServerReadSupabase = () => {
+  if (env.supabaseUrl && env.supabaseServiceRole) {
+    return createClient(env.supabaseUrl, env.supabaseServiceRole, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+  }
+  return createPublicSupabase();
+};

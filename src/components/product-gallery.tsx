@@ -13,7 +13,9 @@ export function ProductGallery({ product, detailImages }: Props) {
   const gallery = detailImages.map((image) => image.image_url);
   if (product.hero_image_url) gallery.unshift(product.hero_image_url);
   if (product.cover_image_url) gallery.push(product.cover_image_url);
-  const images = gallery.length ? gallery : ["https://placehold.co/1000x1400"];
+  const images = Array.from(new Set(gallery)).length
+    ? Array.from(new Set(gallery))
+    : ["https://placehold.co/1000x1400"];
 
   const [current, setCurrent] = useState(images[0]);
 

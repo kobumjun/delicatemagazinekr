@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getProductBySlug } from "@/lib/data";
+import { getProductByIdentifier } from "@/lib/data";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -10,7 +10,7 @@ export default async function ViewerPage({ params, searchParams }: Props) {
   const { slug } = await params;
   const query = await searchParams;
   const granted = query.granted === "1";
-  const { product, viewerImages } = await getProductBySlug(slug);
+  const { product, viewerImages } = await getProductByIdentifier(slug);
 
   if (!granted) {
     return (

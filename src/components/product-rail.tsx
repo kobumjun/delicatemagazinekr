@@ -22,30 +22,36 @@ export function ProductRail({ title, products }: Props) {
             View all
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-6">
-          {products.slice(0, 6).map((product) => (
-            <Link
-              key={product.id}
-              href={`/magazine/${product.slug}`}
-              className="group block"
-            >
-              <div className="relative aspect-[3/4] overflow-hidden">
-                <Image
-                  src={product.cover_image_url ?? "https://placehold.co/600x800"}
-                  alt={product.title}
-                  fill
-                  className="object-cover grayscale transition duration-500 group-hover:scale-[1.02] group-hover:grayscale-0"
-                />
-              </div>
-              <p className="mt-4 text-xs uppercase tracking-[0.2em] text-white/80">
-                {product.title}
-              </p>
-              <p className="mt-2 text-xs text-white/60">
-                {product.price.toLocaleString("ko-KR")}원
-              </p>
-            </Link>
-          ))}
-        </div>
+        {products.length ? (
+          <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-6">
+            {products.slice(0, 6).map((product) => (
+              <Link
+                key={product.id}
+                href={`/magazine/${product.slug}`}
+                className="group block"
+              >
+                <div className="relative aspect-[3/4] overflow-hidden">
+                  <Image
+                    src={product.cover_image_url ?? "https://placehold.co/600x800"}
+                    alt={product.title}
+                    fill
+                    className="object-cover grayscale transition duration-500 group-hover:scale-[1.02] group-hover:grayscale-0"
+                  />
+                </div>
+                <p className="mt-4 text-xs uppercase tracking-[0.2em] text-white/80">
+                  {product.title}
+                </p>
+                <p className="mt-2 text-xs text-white/60">
+                  {product.price.toLocaleString("ko-KR")}원
+                </p>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <div className="border-t border-white/20 py-10 text-xs uppercase tracking-[0.16em] text-white/45">
+            No issues yet
+          </div>
+        )}
       </div>
     </section>
   );
